@@ -1,0 +1,17 @@
+version: "2"
+
+linters:
+  # On top of the defaults (errcheck, govet, ineffassign, staticcheck, unused).
+  enable:
+    - gosec
+    - misspell
+    - unconvert
+  settings:
+    gosec:
+      excludes:
+        # HOTP and TOTP are defined over HMAC-SHA1 (RFC 4226, RFC 6238), and
+        # MD5 is a caller-selected option for compatibility. These are the
+        # protocol, not a choice this library can make differently.
+        - G401 # use of weak cryptographic primitive
+        - G501 # blocklisted import crypto/md5
+        - G505 # blocklisted import crypto/sha1

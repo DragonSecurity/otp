@@ -110,6 +110,7 @@ func ValidateCustom(passcode string, secret string, t time.Time, opts ValidateOp
 	// Unix epoch) does not exist. Converting one to uint64 wraps it to near
 	// 2^64, which would accept a code for a counter nobody was issued.
 	candidates := []int64{counter}
+	//nolint:gosec // G115: Skew is set by the integrator; a value past MaxInt64 only makes this loop run zero times.
 	for i := int64(1); i <= int64(opts.Skew); i++ {
 		candidates = append(candidates, counter+i, counter-i)
 	}
@@ -129,7 +130,7 @@ func ValidateCustom(passcode string, secret string, t time.Time, opts ValidateOp
 			return false, err
 		}
 
-		if rv == true {
+		if rv {
 			return true, nil
 		}
 	}
