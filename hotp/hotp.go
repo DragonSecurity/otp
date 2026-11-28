@@ -107,7 +107,12 @@ func GenerateCodeCustom(secret string, counter uint64, opts ValidateOpts) (passc
 
 	// "Dynamic truncation" in RFC 4226
 	// http://tools.ietf.org/html/rfc4226#section-5.4
-	offset := sum[len(sum)-1] & 0xf
+	//
+	// The offset is 0-15 and four bytes are read from it, which fits SHA-1's
+	// 20-byte digest but not MD5's 16. RFC 4226 and 6238 define no MD5 result
+	// for offsets 13-15 (other implementations fail there too), so clamp to the
+	// last four bytes: every MD5 code that worked before is unchanged.
+	offset := min(int(sum[len(sum)-1]&0xf), len(sum)-4)
 	value := int64(((int(sum[offset]) & 0x7f) << 24) |
 		((int(sum[offset+1] & 0xff)) << 16) |
 		((int(sum[offset+2] & 0xff)) << 8) |

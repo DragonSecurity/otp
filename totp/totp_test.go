@@ -198,3 +198,20 @@ func TestSteamSecret(t *testing.T) {
 	require.NoError(t, err)
 	require.True(t, valid)
 }
+
+// TOTP shares HOTP's truncation, so a short MD5 digest panicked here too.
+// Counter c is the period starting at c*30s; codes are hotp's md5Vectors.
+func TestMD5ShortDigestTruncation(t *testing.T) {
+	secret := base32.StdEncoding.EncodeToString([]byte("12345678901234567890"))
+	opts := ValidateOpts{Period: 30, Digits: otp.DigitsSix, Algorithm: otp.AlgorithmMD5}
+	for c, want := range []string{"671151", "532013", "154574", "848120", "208349"} {
+		ts := time.Unix(int64(c*30), 0).UTC()
+		code, err := GenerateCodeCustom(secret, ts, opts)
+		require.NoError(t, err, "period %d", c)
+		require.Equal(t, want, code, "period %d", c)
+
+		valid, err := ValidateCustom(want, secret, ts, opts)
+		require.NoError(t, err, "period %d", c)
+		require.True(t, valid, "period %d", c)
+	}
+}
