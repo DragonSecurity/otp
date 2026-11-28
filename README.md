@@ -1,6 +1,6 @@
 # otp: One Time Password utilities Go / Golang
 
-[![PkgGoDev](https://pkg.go.dev/badge/github.com/DragonSecurity/otp)](https://pkg.go.dev/github.com/DragonSecurity/otp) [![CI](https://github.com/DragonSecurity/otp/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/DragonSecurity/otp/actions/workflows/ci.yml)
+[![PkgGoDev](https://pkg.go.dev/badge/github.com/DragonSecurity/otp)](https://pkg.go.dev/github.com/DragonSecurity/otp) [![CI](https://github.com/DragonSecurity/otp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DragonSecurity/otp/actions/workflows/ci.yml)
 
 This is a maintained fork of [pquerna/otp](https://github.com/pquerna/otp). The API is unchanged; only the module path differs. To switch, replace the import path:
 
