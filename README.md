@@ -38,6 +38,24 @@ For an example of a working enrollment work flow, [GitHub has documented theirs]
 1. Store TOTP Secret for the User in your backend. `key.Secret()`
 1. Provide the user with "recovery codes". (See Recovery Codes bellow)
 
+### Restoring a Key
+
+To show a user their QR code again, store `key.URL()` at enrollment and restore it with `otp.NewKeyFromURL(storedURL)`. That keeps the secret, issuer, account name, period, digits and algorithm.
+
+If you stored only `key.Secret()`, decode it before passing it back to `Generate`. `key.Secret()` is Base32 text, but `GenerateOpts.Secret` takes the raw secret bytes. Passing `[]byte(storedSecret)` encodes it a second time and creates a different key, so the user's authenticator stops matching.
+
+```go
+raw, err := base32.StdEncoding.WithPadding(base32.NoPadding).DecodeString(strings.ToUpper(storedSecret))
+if err != nil {
+	return err
+}
+key, err := totp.Generate(totp.GenerateOpts{
+	Issuer:      issuer,      // and the same period, digits and
+	AccountName: accountName, // algorithm as at enrollment
+	Secret:      raw,
+})
+```
+
 ### Code Generation
 
 * In either TOTP or HOTP cases, use the `GenerateCode` function and a counter or

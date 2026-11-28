@@ -106,10 +106,17 @@ func ValidateCustom(passcode string, secret string, t time.Time, opts ValidateOp
 	counters := []uint64{}
 	counter := int64(math.Floor(float64(t.Unix()) / float64(opts.Period)))
 
-	counters = append(counters, uint64(counter))
-	for i := 1; i <= int(opts.Skew); i++ {
-		counters = append(counters, uint64(counter+int64(i)))
-		counters = append(counters, uint64(counter-int64(i)))
+	// A counter below zero (a time before, or within Skew periods of, the
+	// Unix epoch) does not exist. Converting one to uint64 wraps it to near
+	// 2^64, which would accept a code for a counter nobody was issued.
+	candidates := []int64{counter}
+	for i := int64(1); i <= int64(opts.Skew); i++ {
+		candidates = append(candidates, counter+i, counter-i)
+	}
+	for _, c := range candidates {
+		if c >= 0 {
+			counters = append(counters, uint64(c))
+		}
 	}
 
 	for _, counter := range counters {
@@ -141,7 +148,10 @@ type GenerateOpts struct {
 	Period uint
 	// Size in bytes of the generated Secret. Defaults to 20 bytes.
 	SecretSize uint
-	// Secret to store. Defaults to a randomly generated secret of SecretSize.  You should generally leave this empty.
+	// Secret to store, as raw bytes. Defaults to a randomly generated secret of
+	// SecretSize. You should generally leave this empty. To restore a stored
+	// Key.Secret(), Base32-decode it first: passing its text here encodes it
+	// again and makes a different key.
 	Secret []byte
 	// Digits to request. Defaults to 6.
 	Digits otp.Digits
