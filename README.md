@@ -1,6 +1,14 @@
 # otp: One Time Password utilities Go / Golang
 
-[![PkgGoDev](https://pkg.go.dev/badge/github.com/pquerna/otp)](https://pkg.go.dev/github.com/pquerna/otp) [![Build Status](https://travis-ci.org/pquerna/otp.svg?branch=master)](https://travis-ci.org/pquerna/otp)
+[![PkgGoDev](https://pkg.go.dev/badge/github.com/DragonSecurity/otp)](https://pkg.go.dev/github.com/DragonSecurity/otp) [![CI](https://github.com/DragonSecurity/otp/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/DragonSecurity/otp/actions/workflows/ci.yml)
+
+This is a maintained fork of [pquerna/otp](https://github.com/pquerna/otp). The API is unchanged; only the module path differs. To switch, replace the import path:
+
+```sh
+go get github.com/DragonSecurity/otp
+find . -name '*.go' -exec sed -i 's#github.com/pquerna/otp#github.com/DragonSecurity/otp#g' {} +
+go mod tidy
+```
 
 # Why One Time Passwords?
 
@@ -53,7 +61,7 @@ https://help.github.com/articles/downloading-your-two-factor-authentication-reco
 
 ## Improvements, bugs, adding feature, etc:
 
-Please [open issues in Github](https://github.com/pquerna/otp/issues) for ideas, bugs, and general thoughts.  Pull requests are of course preferred :)
+Please [open issues in Github](https://github.com/DragonSecurity/otp/issues) for ideas, bugs, and general thoughts.  Pull requests are of course preferred :)
 
 ## License
 
