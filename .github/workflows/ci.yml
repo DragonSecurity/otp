@@ -9,9 +9,15 @@ on:
 permissions:
   contents: read
 
+# Pull requests share a group per branch, so a new push cancels the run it
+# supersedes. Everything else (pushes to main, manual runs) gets a group per
+# commit, so every commit that lands keeps its own result: Renovate merges in
+# bursts, and a shared group cancelled all but the last. Setting
+# cancel-in-progress to false alone would not do it, because a group holds at
+# most one pending run and a newer one still replaces it.
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
