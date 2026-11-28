@@ -1,4 +1,4 @@
-module github.com/pquerna/otp
+module github.com/DragonSecurity/otp
 
 go 1.12
 

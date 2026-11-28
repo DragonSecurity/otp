@@ -1,3 +1,12 @@
-module github.com/pquerna/otp/interop
+module github.com/DragonSecurity/otp/interop
 
 go 1.12
+
+replace github.com/DragonSecurity/otp => ../
+
+require (
+	github.com/DragonSecurity/otp v0.0.0-00010101000000-000000000000
+	github.com/gokyle/twofactor v1.0.1
+	github.com/stretchr/testify v1.12.1
+	rsc.io/qr v0.2.0 // indirect
+)

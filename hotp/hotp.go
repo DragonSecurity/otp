@@ -18,8 +18,8 @@
 package hotp
 
 import (
-	"github.com/pquerna/otp"
-	"github.com/pquerna/otp/internal"
+	"github.com/DragonSecurity/otp"
+	"github.com/DragonSecurity/otp/internal"
 	"io"
 
 	"crypto/hmac"
