@@ -18,7 +18,10 @@ func display(key *otp.Key, data []byte) {
 	fmt.Printf("Account Name: %s\n", key.AccountName())
 	fmt.Printf("Secret:       %s\n", key.Secret())
 	fmt.Println("Writing PNG to qr-code.png....")
-	os.WriteFile("qr-code.png", data, 0644)
+	// Owner-only: the QR code holds the secret.
+	if err := os.WriteFile("qr-code.png", data, 0o600); err != nil {
+		panic(err)
+	}
 	fmt.Println("")
 	fmt.Println("Please add your TOTP to your OTP Application now!")
 	fmt.Println("")
@@ -61,7 +64,9 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	png.Encode(&buf, img)
+	if err := png.Encode(&buf, img); err != nil {
+		panic(err)
+	}
 
 	// display the QR code to the user.
 	display(key, buf.Bytes())

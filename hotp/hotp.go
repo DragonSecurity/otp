@@ -129,6 +129,7 @@ func GenerateCodeCustom(secret string, counter uint64, opts ValidateOpts) (passc
 	l := opts.Digits.Length()
 	switch opts.Encoder {
 	case otp.EncoderDefault:
+		//nolint:gosec // G115: value is masked to 31 bits above, so the remainder fits an int32.
 		mod := int32(value % int64(math.Pow10(l)))
 
 		if debug {

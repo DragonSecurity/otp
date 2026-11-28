@@ -35,10 +35,10 @@ import (
 )
 
 // Error when attempting to convert the secret from base32 to raw bytes.
-var ErrValidateSecretInvalidBase32 = errors.New("Decoding of secret as base32 failed.")
+var ErrValidateSecretInvalidBase32 = errors.New("Decoding of secret as base32 failed.") //nolint:staticcheck // ST1005: exported error text is kept stable for callers that compare it.
 
 // The user provided passcode length was not expected.
-var ErrValidateInputInvalidLength = errors.New("Input length unexpected")
+var ErrValidateInputInvalidLength = errors.New("Input length unexpected") //nolint:staticcheck // ST1005: exported error text is kept stable for callers that compare it.
 
 // When generating a Key, the Issuer must be set.
 var ErrGenerateMissingIssuer = errors.New("Issuer must be set")
@@ -154,6 +154,7 @@ func (k *Key) Digits() Digits {
 	q := k.url.Query()
 
 	if u, err := strconv.ParseUint(q.Get("digits"), 10, 64); err == nil {
+		//nolint:gosec // G115: the URL is untrusted, so this can wrap; hotp.GenerateCodeCustom rejects anything outside 1-10 with ErrInvalidDigits wherever it is used.
 		return Digits(u)
 	}
 
