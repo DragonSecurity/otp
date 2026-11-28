@@ -81,10 +81,15 @@ jobs:
       # so this is not the unpinned-installer problem a curl | sh would be.
       # govulncheck only reports advisories whose vulnerable symbols are
       # actually reachable from this code.
+      #
+      # govulncheck parses the standard library with its own bundled x/tools,
+      # so it has to keep up with Go: v1.1.4 panicked on Go 1.27's stdlib
+      # ("unexpected expr: *ast.KeyValueExpr"), on linux/amd64 only. Keep this
+      # current alongside setup-go's `stable`.
       - name: govulncheck
         env:
           # renovate: datasource=go depName=golang.org/x/vuln
-          GOVULNCHECK_VERSION: v1.1.4
+          GOVULNCHECK_VERSION: v1.9.0
         run: go run "golang.org/x/vuln/cmd/govulncheck@${GOVULNCHECK_VERSION}" ./...
 
   workflows:
