@@ -4,7 +4,7 @@ go 1.23.12
 
 require (
 	github.com/boombuler/barcode v1.0.1-0.20190219062509-6c824513bacc
-	github.com/stretchr/testify v1.4.0
+	github.com/stretchr/testify v1.5.1
 )
 
 require (
