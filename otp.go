@@ -268,3 +268,7 @@ const (
 	EncoderDefault Encoder = ""
 	EncoderSteam   Encoder = "steam"
 )
+
+// ErrInvalidDigits is returned when a passcode length is outside 1-10. The
+// truncated HOTP value is below 2^31, so it never has more than 10 digits.
+var ErrInvalidDigits = errors.New("otp: digits must be between 1 and 10")

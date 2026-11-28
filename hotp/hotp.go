@@ -78,6 +78,13 @@ func GenerateCodeCustom(secret string, counter uint64, opts ValidateOpts) (passc
 	if opts.Digits == 0 {
 		opts.Digits = otp.DigitsSix
 	}
+	// Digits often comes from an otpauth URL (Key.Digits), so it is untrusted.
+	// A negative count reached value % 0 below and panicked, and a huge one
+	// built a code that long. The truncated value is below 2^31, so more than
+	// 10 digits would only ever add leading zeros.
+	if opts.Digits < 1 || opts.Digits > 10 {
+		return "", otp.ErrInvalidDigits
+	}
 	// As noted in issue #10 and #17 this adds support for TOTP secrets that are
 	// missing their padding.
 	secret = strings.TrimSpace(secret)
