@@ -200,3 +200,41 @@ func TestGenerate(t *testing.T) {
 	require.NoError(t, err, "Secret was not valid base32")
 	require.Equal(t, sec, []byte("helloworld"), "Specified Secret was not kept")
 }
+
+// md5Vectors are HMAC-MD5 HOTP codes for the RFC 4226 test secret, computed
+// independently of this package (Python hmac). MD5's 16-byte digest is too
+// short for RFC 4226 truncation, whose offset can reach 15 and reads four
+// bytes from it, so offsets 13-15 used to index past the end and panic. Those
+// counters (marked) now clamp the offset to len(digest)-4. The other codes
+// are what this package always produced, and must not change.
+var md5Vectors = []struct {
+	Counter uint64
+	Code    string
+}{
+	{0, "671151"}, // offset 15, clamped
+	{1, "532013"},
+	{2, "154574"}, // offset 14, clamped
+	{3, "848120"},
+	{4, "208349"}, // offset 13, clamped
+	{5, "933450"},
+	{6, "370042"},
+	{7, "043485"}, // offset 13, clamped
+	{8, "041625"},
+	{9, "147077"},
+	{10, "768943"}, // offset 15, clamped
+	{11, "174643"},
+}
+
+func TestMD5ShortDigestTruncation(t *testing.T) {
+	secret := base32.StdEncoding.EncodeToString([]byte("12345678901234567890"))
+	opts := ValidateOpts{Digits: otp.DigitsSix, Algorithm: otp.AlgorithmMD5}
+	for _, v := range md5Vectors {
+		code, err := GenerateCodeCustom(secret, v.Counter, opts)
+		require.NoError(t, err, "counter %d", v.Counter)
+		require.Equal(t, v.Code, code, "counter %d", v.Counter)
+
+		valid, err := ValidateCustom(v.Code, v.Counter, secret, opts)
+		require.NoError(t, err, "counter %d", v.Counter)
+		require.True(t, valid, "counter %d", v.Counter)
+	}
+}
