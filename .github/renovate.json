@@ -1,4 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>DragonSecurity/renovate-presets"]
+  "extends": ["github>DragonSecurity/renovate-presets"],
+  "packageRules": [
+    {
+      "description": "The go directive is this library's minimum supported Go version, which every consumer has to meet. It moves deliberately, in step with the oldest Go in the CI matrix (oldstable), not one minor per pull request.",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["golang", "toolchain"],
+      "enabled": false
+    }
+  ]
 }
