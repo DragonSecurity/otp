@@ -7,6 +7,13 @@
       "matchManagers": ["gomod"],
       "matchDepTypes": ["golang", "toolchain"],
       "enabled": false
+    },
+    {
+      "description": "interop replaces the main module with ../, so it lists the main module's dependencies as indirect requirements and has to move with them. Renovate skips indirect requirements by default, which left interop untidy after every main-module bump (otp#41). Grouped with the main module's update, so both land in one pull request.",
+      "matchManagers": ["gomod"],
+      "matchFileNames": ["interop/go.mod"],
+      "matchDepTypes": ["indirect"],
+      "enabled": true
     }
   ]
 }
