@@ -1,0 +1,7 @@
+# actionlint checks runs-on against the GitHub-hosted labels it was built
+# knowing. Labels GitHub adds after an actionlint release are reported as
+# unknown until the next one, so list them here; this is not a self-hosted
+# runner. Remove an entry once a pinned actionlint knows it natively.
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04
