@@ -1,6 +1,6 @@
 module github.com/DragonSecurity/otp/interop
 
-go 1.22.12
+go 1.27.4
 
 replace github.com/DragonSecurity/otp => ../
 
